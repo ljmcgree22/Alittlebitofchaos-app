@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gentle Declutter</title>
+  
+  <meta name="theme-color" content="#4a7c59" />
+  <link rel="manifest" id="manifest-placeholder" />
+
+  <style>
+    :root {
+      --bg: #f8faf9;
+      --card: #ffffff;
+      --text: #2d3748;
+      --text-light: #718096;
+      --accent: #4a7c59;
+      --accent-light: #e8f0ec;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --danger-light: #fff5f5;
+      --danger: #e53e3e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding: 20px; max-width: 600px; margin: 0 auto; }
+
+    header { text-align: center; margin-bottom: 20px; padding-top: 12px; }
+    h1 { font-size: 1.6rem; color: var(--accent); font-weight: 700; }
+    p.subtitle { color: var(--text-light); font-size: 0.95rem; margin-top: 4px; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      border: 1px solid var(--border);
+    }
+
+    .zone-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .zone-selector { display: flex; gap: 8px; overflow-x: auto; flex-grow: 1; padding-bottom: 4px; }
+    .zone-tab {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 20px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+    .zone-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+    .add-zone-btn {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .progress-bar-container {
+      background: var(--accent-light);
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 12px 0 20px 0;
+    }
+    .progress-bar-fill {
+      background: var(--accent);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .step-box {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 20px;
+    }
+    .step-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 600; }
+    .step-text { font-size: 1.1rem; margin-top: 6px; font-weight: 500; }
+
+    button.complete-btn {
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button.complete-btn:hover { opacity: 0.9; }
+
+    .done-banner { text-align: center; padding: 20px 0; color: var(--accent); font-weight: 600; }
+
+    .history-title { font-size: 0.9rem; color: var(--text-light); margin-bottom: 8px; }
+    .history-list { list-style: none; }
+    .history-item { font-size: 0.85rem; color: var(--text-light); text-decoration: line-through; padding: 4px 0; }
+
+    .zone-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+    .btn-link-action {
+      background: none;
+      border: none;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .btn-link-action.danger { color: var(--danger); }
+
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      display: none; justify-content: center; align-items: center;
+      padding: 20px; z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: white; border-radius: var(--radius);
+      padding: 24px; width: 100%; max-width: 500px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .modal h2 { margin-bottom: 12px; font-size: 1.3rem; color: var(--accent); }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--text-light); margin-bottom: 4px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem;
+    }
+    .form-group textarea { height: 110px; resize: vertical; }
+    .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+    .btn-secondary { background: var(--bg); border: 1px solid var(--border); padding: 10px 16px; border-radius: 8px; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .btn-ai { background: #3b82f6; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Gentle Declutter</h1>
+    <p class="subtitle">One tiny step at a time. No rush, no stress.</p>
+  </header>
+
+  <div class="zone-bar">
+    <div class="zone-selector" id="zone-tabs"></div>
+    <button class="add-zone-btn" onclick="openModal()">+ New Area</button>
+  </div>
+
+  <main id="app-content" class="card"></main>
+
+  <div class="modal-overlay" id="custom-modal">
+    <div class="modal">
+      <h2>Add a New Decluttering Area</h2>
+      
+      <div class="form-group">
+        <label>Option 1: Quick Preset Template</label>
+        <select id="preset-select" onchange="applyPresetTemplate(this.value)">
+          <option value="">-- Choose a template --</option>
+          <option value="kitchen-worktops">Kitchen Worktops</option>
+          <option value="bookshelf">Bookshelf / Reading Corner</option>
+          <option value="wardrobe">Wardrobe / Clothes Drawer</option>
+          <option value="bedside">Bedside Cabinet / Nightstand</option>
+          <option value="medicine-cabinet">Bathroom / Cabinet</option>
+          <option value="desk">Desk / Workspace Surface</option>
+          <option value="hallway">Hallway / Shoe Area</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="new-title">Option 2: Custom Area Name</label>
+        <input type="text" id="new-title" placeholder="e.g. Craft Cupboard, Car Boot, Cable Drawer" />
+      </div>
+
+      <button type="button" class="btn-ai" onclick="generateStepsForCustomArea()">
+        ✨ Auto-Generate Steps for Custom Area
+      </button>
+      
+      <div class="form-group">
+        <label for="new-steps">Micro-Steps (Editable)</label>
+        <textarea id="new-steps" placeholder="Your micro-steps will appear here. You can also type your own (one per line)..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="addNewZone()">Save Area</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const manifestData = {
+      "name": "Gentle Declutter",
+      "short_name": "Declutter",
+      "start_url": ".",
+      "display": "standalone",
+      "background_color": "#f8faf9",
+      "theme_color": "#4a7c59",
+      "icons": [{ "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>", "sizes": "192x192 512x512", "type": "image/svg+xml" }]
+    };
+    const stringManifest = JSON.stringify(manifestData);
+    const blob = new Blob([stringManifest], {type: 'application/json'});
+    const manifestURL = URL.createObjectURL(blob);
+    document.getElementById('manifest-placeholder').setAttribute('href', manifestURL);
+
+    const PRESET_TEMPLATES = {
+      "kitchen-worktops": {
+        title: "Kitchen Worktops",
+        steps: [
+          "Throw away obvious food wrappers and rubbish",
+          "Move dirty dishes directly into the sink or dishwasher",
+          "Relocate 3 items that belong in a different room",
+          "Wipe down one small cleared section of worktop",
+          "Put away 2 appliances or items sitting out"
+        ]
+      },
+      "bookshelf": {
+        title: "Bookshelf",
+        steps: [
+          "Take 5 books off a single shelf",
+          "Pick 1 book you won't re-read to donate to a charity shop",
+          "Wipe dust off the exposed shelf space",
+          "Place the remaining 4 books back neatly",
+          "Put the donation book straight into a bag by the door"
+        ]
+      },
+      "wardrobe": {
+        title: "Wardrobe / Clothes",
+        steps: [
+          "Pull out just 5 items of clothing from hangers or drawers",
+          "Separate into 'Wear regularly' vs 'Haven't worn in 6+ months'",
+          "Hang or fold the regular items back immediately",
+          "Pick 1 item from the un-worn pile to donate",
+          "Put the donation item into a charity bag immediately"
+        ]
+      },
+      "bedside": {
+        title: "Bedside Cabinet",
+        steps: [
+          "Remove empty mugs, glasses, or tissues from the surface",
+          "Put away loose charging cables or books you aren't reading",
+          "Wipe down the top surface with a damp cloth",
+          "Open top drawer and throw away obvious rubbish or receipts",
+          "Keep only daily essentials on top (e.g. lamp, alarm, water)"
+        ]
+      },
+      "medicine-cabinet": {
+        title: "Bathroom Cabinet",
+        steps: [
+          "Remove items from the top shelf only",
+          "Check expiry dates and dispose of expired items safely",
+          "Wipe down the empty shelf space",
+          "Group remaining items by type (e.g. pain relief, plasters)",
+          "Return items to the shelf neatly"
+        ]
+      },
+      "desk": {
+        title: "Desk Surface",
+        steps: [
+          "Recycle junk mail, dried-up pens, or paper scraps",
+          "Stack active paperwork neatly into one pile",
+          "Return mug, cups, or glasses to the kitchen",
+          "Wipe down the keyboard and main workspace area",
+          "Put away 3 loose stationery items"
+        ]
+      },
+      "hallway": {
+        title: "Hallway / Shoes",
+        steps: [
+          "Pair up all shoes sitting loose near the front door",
+          "Put away 2 pairs of shoes you rarely wear",
+          "Hang up loose coats, scarves, or bags onto hooks",
+          "Clear keys and loose change into a small dish",
+          "Give the entryway floor space a quick sweep"
+        ]
+      }
+    };
+
+    const initialData = [
+      {
+        id: 'junk-drawer',
+        title: 'Junk Drawer',
+        steps: [
+          'Throw away obvious rubbish (old receipts, broken pens)',
+          'Take out items that belong in a different room',
+          'Group remaining similar items together (e.g. batteries, tools)',
+          'Pick 3 things to donate or toss that you haven\'t used in a year',
+          'Put remaining items back neatly'
+        ],
+        completedIndex: 0
+      }
+    ];
+
+    let state = JSON.parse(localStorage.getItem('declutter_app_state')) || initialData;
+    let activeZoneId = state[0]?.id || '';
+
+    function saveState() {
+      localStorage.setItem('declutter_app_state', JSON.stringify(state));
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById('zone-tabs');
+      tabsContainer.innerHTML = state.map(zone => `
+        <button 
+          class="zone-tab ${zone.id === activeZoneId ? 'active' : ''}" 
+          onclick="switchZone('${zone.id}')">
+          ${zone.title}
+        </button>
+      `).join('');
+    }
+
+    function switchZone(id) {
+      activeZoneId = id;
+      renderTabs();
+      renderContent();
+    }
+
+    function completeCurrentStep() {
+      const zone = state.find(z => z.id === activeZoneId);
+      if (zone && zone.completedIndex < zone.steps.length) {
+        zone.completedIndex++;
+        saveState();
+        renderContent();
+      }
+    }
+
+    function resetCurrentZone() {
+      const zone = state.find(z => z.id === activeZoneId);
+      if (zone && confirm(`Reset progress for "${zone.title}" back to step 1?`)) {
+        zone.completedIndex = 0;
+        saveState();
+        renderContent();
+      }
+    }
+
+    function deleteCurrentZone() {
+      const zone = state.find(z => z.id === activeZoneId);
+      if (zone && confirm(`Are you sure you want to remove "${zone.title}" completely?`)) {
+        state = state.filter(z => z.id !== activeZoneId);
+        activeZoneId = state[0]?.id || '';
+        saveState();
+        renderTabs();
+        renderContent();
+      }
+    }
+
+    function renderContent() {
+      const container = document.getElementById('app-content');
+      const zone = state.find(z => z.id === activeZoneId);
+
+      if (!zone) {
+        container.innerHTML = `<p style="text-align:center; color: var(--text-light); padding: 20px 0;">No areas active. Tap <strong>+ New Area</strong> to start!</p>`;
+        return;
+      }
+      
+      const totalSteps = zone.steps.length;
+      const progressPercent = Math.round((zone.completedIndex / totalSteps) * 100);
+      const isComplete = zone.completedIndex >= totalSteps;
+
+      let currentStepHTML = '';
+      if (!isComplete) {
+        currentStepHTML = `
+          <div class="step-box">
+            <div class="step-label">Current Step (${zone.completedIndex + 1} of ${totalSteps})</div>
+            <div class="step-text">${zone.steps[zone.completedIndex]}</div>
+          </div>
+          <button class="complete-btn" onclick="completeCurrentStep()">Mark Step Complete</button>
+        `;
+      } else {
+        currentStepHTML = `
+          <div class="done-banner">
+            ✨ Area complete! Splendid job taking it one step at a time.
+          </div>
+        `;
+      }
+
+      const completedHistory = zone.steps
+        .slice(0, zone.completedIndex)
+        .map(s => `<li class="history-item">✓ ${s}</li>`)
+        .join('');
+
+      container.innerHTML = `
+        <h2>${zone.title}</h2>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" style="width: ${progressPercent}%;"></div>
+        </div>
+        ${currentStepHTML}
+        ${completedHistory ? `
+          <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);" />
+          <div class="history-title">Completed Steps</div>
+          <ul class="history-list">${completedHistory}</ul>
+        ` : ''}
+        <div class="zone-actions">
+          <button class="btn-link-action" onclick="resetCurrentZone()">↺ Reset Area Progress</button>
+          <button class="btn-link-action danger" onclick="deleteCurrentZone()">🗑 Delete Area</button>
+        </div>
+      `;
+    }
+
+    function applyPresetTemplate(key) {
+      if (!key || !PRESET_TEMPLATES[key]) return;
+      const template = PRESET_TEMPLATES[key];
+      document.getElementById('new-title').value = template.title;
+      document.getElementById('new-steps').value = template.steps.join('\n');
+    }
+
+    function generateStepsForCustomArea() {
+      const titleInput = document.getElementById('new-title');
+      const stepsInput = document.getElementById('new-steps');
+      const areaName = titleInput.value.trim();
+
+      if (!areaName) {
+        alert('Please enter an area name first (e.g. "Craft Cupboard").');
+        return;
+      }
+
+      const lower = areaName.toLowerCase();
+      let customSteps = [];
+
+      if (lower.includes('bedside') || lower.includes('nightstand') || lower.includes('table')) {
+        customSteps = [
+          `Clear empty cups, water bottles, or tissues off ${areaName}`,
+          `Untangle and organize loose charging leads or cables`,
+          `Remove books or magazines you aren't actively reading`,
+          `Wipe down the top surface with a damp microfibre cloth`,
+          `Keep only 3 essential items on ${areaName} (e.g. lamp, glass, book)`
+        ];
+      } else if (lower.includes('cloth') || lower.includes('wardrobe') || lower.includes('closet') || lower.includes('sock') || lower.includes('shoe') || lower.includes('boot') || lower.includes('coat')) {
+        customSteps = [
+          `Pull out just 5 items from ${areaName}`,
+          `Separate into items you wear regularly vs items you haven't worn recently`,
+          `Hang or fold the regular items straight back`,
+          `Pick 1 item from the remaining pile to donate to a charity shop`,
+          `Place the donation item into a charity bag immediately`
+        ];
+      } else if (lower.includes('paper') || lower.includes('desk') || lower.includes('file') || lower.includes('office') || lower.includes('mail') || lower.includes('bill')) {
+        customSteps = [
+          `Recycle obvious junk mail, envelopes, and old paper scraps in ${areaName}`,
+          `Gather all active documents into one tidy stack`,
+          `Return loose mugs or cutlery to the kitchen`,
+          `Wipe down the main surface area of ${areaName}`,
+          `Put away 3 loose pens, tools, or stationery items`
+        ];
+      } else if (lower.includes('kitchen') || lower.includes('pantry') || lower.includes('fridge') || lower.includes('cupboard') || lower.includes('worktop') || lower.includes('spice')) {
+        customSteps = [
+          `Check packaging dates and throw away expired goods in ${areaName}`,
+          `Move items that belong elsewhere out onto the worktop`,
+          `Group remaining items by type (e.g. tins, packets, snacks)`,
+          `Wipe down the empty shelf or surface in ${areaName}`,
+          `Place daily essentials right at the front when returning items`
+        ];
+      } else if (lower.includes('bath') || lower.includes('medicine') || lower.includes('vanity') || lower.includes('makeup') || lower.includes('toiletries') || lower.includes('towel')) {
+        customSteps = [
+          `Toss empty bottles, worn sponges, or expired products in ${areaName}`,
+          `Take out any products you haven't used in over 6 months`,
+          `Wipe down the shelf or surface area`,
+          `Group remaining products by use (skincare, hair, dental)`,
+          `Put your daily routine items at the front for easy access`
+        ];
+      } else if (lower.includes('cable') || lower.includes('tech') || lower.includes('wire') || lower.includes('plug') || lower.includes('electronic')) {
+        customSteps = [
+          `Gather all loose cords and cables sitting in ${areaName}`,
+          `Throw away broken, frayed, or duplicate leads you don't use`,
+          `Match working chargers to their devices`,
+          `Tie loose cables neatly using twist-ties or rubber bands`,
+          `Store remaining cables in labeled groups or bags`
+        ];
+      } else if (lower.includes('craft') || lower.includes('toy') || lower.includes('game') || lower.includes('hobby') || lower.includes('sewing')) {
+        customSteps = [
+          `Clear broken bits, dried pens, or scraps from ${areaName}`,
+          `Group matching materials together (e.g. thread, paper, paints)`,
+          `Pick 2 unfinished or unused kits/materials to donate`,
+          `Wipe or dust the inside surface of ${areaName}`,
+          `Pack the most-used supplies neatly at the top`
+        ];
+      } else {
+        customSteps = [
+          `Clear obvious rubbish or broken bits from ${areaName}`,
+          `Remove 3 items that belong in a completely different room`,
+          `Sort remaining items in ${areaName} into two small piles: Keep vs Decide`,
+          `Wipe down the surface or interior of ${areaName}`,
+          `Pick 1 item from the "Decide" pile to donate or discard`
+        ];
+      }
+
+      stepsInput.value = customSteps.join('\n');
+    }
+
+    function openModal() { docu
