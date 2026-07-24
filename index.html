@@ -18,7 +18,6 @@
       --accent-light: #e8f0ec;
       --border: #e2e8f0;
       --radius: 16px;
-      --danger-light: #fff5f5;
       --danger: #e53e3e;
     }
 
@@ -305,7 +304,17 @@
       }
     ];
 
-    let state = JSON.parse(localStorage.getItem('declutter_app_state')) || initialData;
+    let state = [];
+    try {
+      const saved = localStorage.getItem('declutter_app_state');
+      state = saved ? JSON.parse(saved) : initialData;
+      if (!Array.isArray(state) || state.length === 0) {
+        state = initialData;
+      }
+    } catch (e) {
+      state = initialData;
+    }
+
     let activeZoneId = state[0]?.id || '';
 
     function saveState() {
@@ -314,6 +323,7 @@
 
     function renderTabs() {
       const tabsContainer = document.getElementById('zone-tabs');
+      if (!tabsContainer) return;
       tabsContainer.innerHTML = state.map(zone => `
         <button 
           class="zone-tab ${zone.id === activeZoneId ? 'active' : ''}" 
@@ -360,10 +370,12 @@
 
     function renderContent() {
       const container = document.getElementById('app-content');
+      if (!container) return;
+
       const zone = state.find(z => z.id === activeZoneId);
 
       if (!zone) {
-        container.innerHTML = `<p style="text-align:center; color: var(--text-light); padding: 20px 0;">No areas active. Tap <strong>+ New Area</strong> to start!</p>`;
+        container.innerHTML = `<p style="text-align:center; color: var(--text-light); padding: 20px 0;">No active areas. Tap <strong>+ New Area</strong> above to start!</p>`;
         return;
       }
       
@@ -465,7 +477,7 @@
         ];
       } else if (lower.includes('bath') || lower.includes('medicine') || lower.includes('vanity') || lower.includes('makeup') || lower.includes('toiletries') || lower.includes('towel')) {
         customSteps = [
-          `Toss empty bottles, worn sponges, or expired products in ${areaName}`,
+          `Toss empty bottles, worn sponges, or expired toiletries in ${areaName}`,
           `Take out any products you haven't used in over 6 months`,
           `Wipe down the shelf or surface area`,
           `Group remaining products by use (skincare, hair, dental)`,
@@ -500,4 +512,46 @@
       stepsInput.value = customSteps.join('\n');
     }
 
-    function openModal() { docu
+    function openModal() { document.getElementById('custom-modal').classList.add('open'); }
+    function closeModal() { 
+      document.getElementById('custom-modal').classList.remove('open');
+      document.getElementById('new-title').value = '';
+      document.getElementById('new-steps').value = '';
+      document.getElementById('preset-select').value = '';
+    }
+
+    function addNewZone() {
+      const titleInput = document.getElementById('new-title');
+      const stepsInput = document.getElementById('new-steps');
+
+      const title = titleInput.value.trim();
+      const rawSteps = stepsInput.value.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+
+      if (!title || rawSteps.length === 0) {
+        alert('Please enter an area name and at least one step.');
+        return;
+      }
+
+      const newId = 'zone-' + Date.now();
+      const newZone = {
+        id: newId,
+        title: title,
+        steps: rawSteps,
+        completedIndex: 0
+      };
+
+      state.push(newZone);
+      activeZoneId = newId;
+      saveState();
+
+      closeModal();
+      renderTabs();
+      renderContent();
+    }
+
+    // Initial load
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>
