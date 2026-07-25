@@ -45,19 +45,13 @@
       animation: float 3s ease-in-out infinite;
     }
 
-    /* Mascot Animations */
     @keyframes float {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-6px) rotate(2deg); }
     }
 
-    .mascot-svg.spin {
-      animation: spinJump 0.6s ease-in-out;
-    }
-
-    .mascot-svg.victory {
-      animation: victoryDance 0.8s ease-in-out;
-    }
+    .mascot-svg.spin { animation: spinJump 0.6s ease-in-out; }
+    .mascot-svg.victory { animation: victoryDance 0.8s ease-in-out; }
 
     @keyframes spinJump {
       0% { transform: translateY(0) rotate(0deg) scale(1); }
@@ -72,7 +66,6 @@
       75% { transform: translateY(-12px) scale(1.1) rotate(-4deg); }
     }
 
-    /* Eye Blinking */
     .eye {
       transform-origin: center;
       animation: blink 4s infinite;
@@ -100,7 +93,6 @@
     .stat-box .stat-lbl { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
     .stat-divider { width: 1px; height: 30px; background: var(--border); }
 
-    /* Level Banner */
     .level-badge {
       background: var(--accent-light);
       color: var(--accent);
@@ -168,7 +160,6 @@
       padding: 16px;
       border-radius: 0 8px 8px 0;
       margin-bottom: 20px;
-      position: relative;
     }
     .step-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 600; }
     .step-text { font-size: 1.1rem; margin-top: 6px; font-weight: 500; }
@@ -194,6 +185,24 @@
     .history-list { list-style: none; }
     .history-item { font-size: 0.85rem; color: var(--text-light); text-decoration: line-through; padding: 4px 0; }
 
+    /* Action Buttons */
+    .zone-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+    .btn-link-action {
+      background: none;
+      border: none;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .btn-link-action.danger { color: var(--danger); }
+
     /* Badges Showcase */
     .badges-section { margin-top: 20px; }
     .badges-title { font-size: 0.9rem; font-weight: 600; color: var(--text-light); margin-bottom: 10px; }
@@ -215,22 +224,11 @@
     .badge-name { font-size: 0.8rem; font-weight: 600; color: var(--text); }
     .badge-desc { font-size: 0.7rem; color: var(--text-light); }
 
-    .zone-actions {
-      display: flex;
-      justify-content: space-between;
+    .footer-reset {
+      text-align: center;
       margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px dashed var(--border);
+      margin-bottom: 30px;
     }
-    .btn-link-action {
-      background: none;
-      border: none;
-      color: var(--text-light);
-      font-size: 0.85rem;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-    .btn-link-action.danger { color: var(--danger); }
 
     /* Modal Overlay */
     .modal-overlay {
@@ -257,7 +255,6 @@
     .btn-primary { background: var(--accent); color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
     .btn-ai { background: #3b82f6; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; margin-bottom: 14px; }
 
-    /* Canvas for Confetti */
     #confetti-canvas {
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
       pointer-events: none; z-index: 999;
@@ -269,24 +266,17 @@
   <canvas id="confetti-canvas"></canvas>
 
   <header>
-    <!-- Leafy Mascot SVG -->
     <div class="mascot-container" onclick="reactMascot('spin')" title="Tap Leafy for a wave!">
       <svg id="leafy-mascot" class="mascot-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <!-- Leaf Body -->
         <path d="M50 10 C 85 10, 90 60, 50 90 C 10 60, 15 10, 50 10 Z" fill="#4a7c59"/>
-        <!-- Inner Leaf Detail -->
         <path d="M50 20 C 75 20, 78 58, 50 82 C 22 58, 25 20, 50 20 Z" fill="#58926a"/>
-        <!-- Eyes -->
         <circle class="eye" cx="38" cy="45" r="4.5" fill="#ffffff"/>
         <circle class="eye" cx="62" cy="45" r="4.5" fill="#ffffff"/>
         <circle cx="39.5" cy="44" r="2" fill="#2d3748"/>
         <circle cx="63.5" cy="44" r="2" fill="#2d3748"/>
-        <!-- Cheeks -->
         <circle cx="31" cy="52" r="3.5" fill="#f6ad55" opacity="0.6"/>
         <circle cx="69" cy="52" r="3.5" fill="#f6ad55" opacity="0.6"/>
-        <!-- Smile -->
         <path d="M 43 56 Q 50 63 57 56" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <!-- Tiny Sprout Cap -->
         <path d="M50 10 Q 55 2 62 6 Q 54 8 50 10 Z" fill="#a0aec0"/>
       </svg>
     </div>
@@ -296,7 +286,6 @@
     <div id="level-display" class="level-badge">🌱 Level 1: Clutter Cadet</div>
   </header>
 
-  <!-- Gamification Stats Banner -->
   <div class="gamification-banner">
     <div class="stat-box">
       <div class="stat-val" id="stat-streak">🔥 1 Day</div>
@@ -322,10 +311,13 @@
 
   <main id="app-content" class="card"></main>
 
-  <!-- Badges Showcase Card -->
   <div class="card badges-section">
     <div class="badges-title">🏆 Your Trophies & Badges</div>
     <div class="badges-grid" id="badges-container"></div>
+  </div>
+
+  <div class="footer-reset">
+    <button class="btn-link-action danger" onclick="resetAllAppData()">⚠️ Reset All App Data & Start Fresh</button>
   </div>
 
   <div class="modal-overlay" id="custom-modal">
@@ -382,7 +374,6 @@
     const manifestURL = URL.createObjectURL(blob);
     document.getElementById('manifest-placeholder').setAttribute('href', manifestURL);
 
-    // Preset Data
     const PRESET_TEMPLATES = {
       "kitchen-worktops": {
         title: "Kitchen Worktops",
@@ -456,7 +447,6 @@
       }
     };
 
-    // Achievements Definition
     const ACHIEVEMENTS = [
       { id: 'first_step', icon: '👟', name: 'First Step', desc: 'Complete your first micro-step' },
       { id: 'tea_break', icon: '☕', name: 'Tea Break', desc: 'Complete 5 micro-steps' },
@@ -480,7 +470,7 @@
       }
     ];
 
-    let state = [];
+    let state = initialData;
     let gamification = {
       totalSteps: 0,
       totalAreas: 0,
@@ -489,27 +479,33 @@
       unlockedBadges: []
     };
 
-    try {
-      const savedState = localStorage.getItem('declutter_app_state');
-      state = savedState ? JSON.parse(savedState) : initialData;
-      if (!Array.isArray(state) || state.length === 0) state = initialData;
+    function loadInitialState() {
+      try {
+        const savedState = localStorage.getItem('declutter_app_state');
+        if (savedState) {
+          const parsed = JSON.parse(savedState);
+          if (Array.isArray(parsed) && parsed.length > 0) state = parsed;
+        }
 
-      const savedGamification = localStorage.getItem('declutter_app_stats');
-      if (savedGamification) {
-        gamification = Object.assign(gamification, JSON.parse(savedGamification));
+        const savedGamification = localStorage.getItem('declutter_app_stats');
+        if (savedGamification) {
+          gamification = Object.assign(gamification, JSON.parse(savedGamification));
+        }
+      } catch (e) {
+        state = initialData;
       }
-    } catch (e) {
-      state = initialData;
     }
 
+    loadInitialState();
     let activeZoneId = state[0]?.id || '';
 
     function reactMascot(animationType) {
       const mascot = document.getElementById('leafy-mascot');
+      if (!mascot) return;
       mascot.classList.remove('spin', 'victory');
-      void mascot.offsetWidth; // Trigger reflow
+      void mascot.offsetWidth;
       mascot.classList.add(animationType);
-      setTimeout(() => mascot.classList.remove(animationType), 1000);
+      setTimeout(() => { if (mascot) mascot.classList.remove(animationType); }, 1000);
     }
 
     function updateStreak() {
@@ -537,13 +533,8 @@
 
     function checkBadges() {
       const newBadges = [];
-      if (gamification.totalSteps >= 1 && !gamification.unlockedBadges.includes('first_step')) {
-        newBadges.push('first_step');
-      }
-      if (gamification.totalSteps >= 5 && !gamification.unlockedBadges.includes('tea_break')) {
-        newBadges.push('tea_break');
-      }
-      if (gamification.totalSteps >= 10 && !gamification.unlockedBadges.includes('double_digit')) {
-        newBadges.push('double_digit');
-      }
-      if (gamification.totalAreas >= 1 && !gamifi
+      if (gamification.totalSteps >= 1 && !gamification.unlockedBadges.includes('first_step')) newBadges.push('first_step');
+      if (gamification.totalSteps >= 5 && !gamification.unlockedBadges.includes('tea_break')) newBadges.push('tea_break');
+      if (gamification.totalSteps >= 10 && !gamification.unlockedBadges.includes('double_digit')) newBadges.push('double_digit');
+      if (gamification.totalAreas >= 1 && !gamification.unlockedBadges.includes('master_declutterer')) newBadges.push('master_declutterer');
+      i
