@@ -6,7 +6,6 @@
   <title>Gentle Declutter</title>
   
   <meta name="theme-color" content="#4a7c59" />
-  <link rel="manifest" id="manifest-placeholder" />
 
   <style>
     :root {
@@ -25,58 +24,30 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background-color: var(--bg); color: var(--text); padding: 16px; max-width: 600px; margin: 0 auto; }
 
-    header { text-align: center; margin-bottom: 16px; padding-top: 8px; position: relative; }
+    header { text-align: center; margin-bottom: 16px; padding-top: 8px; }
     h1 { font-size: 1.6rem; color: var(--accent); font-weight: 700; }
     p.subtitle { color: var(--text-light); font-size: 0.9rem; margin-top: 2px; }
 
-    /* Animated Mascot Container */
+    /* Mascot Header */
     .mascot-container {
-      width: 70px;
-      height: 70px;
+      width: 60px;
+      height: 60px;
       margin: 0 auto 6px auto;
       cursor: pointer;
-      position: relative;
     }
 
     .mascot-svg {
       width: 100%;
       height: 100%;
-      transition: transform 0.3s ease;
       animation: float 3s ease-in-out infinite;
     }
 
     @keyframes float {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
     }
 
-    .mascot-svg.spin { animation: spinJump 0.6s ease-in-out; }
-    .mascot-svg.victory { animation: victoryDance 0.8s ease-in-out; }
-
-    @keyframes spinJump {
-      0% { transform: translateY(0) rotate(0deg) scale(1); }
-      50% { transform: translateY(-18px) rotate(180deg) scale(1.15); }
-      100% { transform: translateY(0) rotate(360deg) scale(1); }
-    }
-
-    @keyframes victoryDance {
-      0%, 100% { transform: translateY(0) scale(1); }
-      25% { transform: translateY(-12px) scale(1.1) rotate(-8deg); }
-      50% { transform: translateY(0) scale(0.95) rotate(8deg); }
-      75% { transform: translateY(-12px) scale(1.1) rotate(-4deg); }
-    }
-
-    .eye {
-      transform-origin: center;
-      animation: blink 4s infinite;
-    }
-
-    @keyframes blink {
-      0%, 90%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.1); }
-    }
-
-    /* Gamification Header Stats */
+    /* Stats Banner */
     .gamification-banner {
       background: var(--card);
       border: 1px solid var(--border);
@@ -87,10 +58,9 @@
       justify-content: space-around;
       align-items: center;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
     }
     .stat-box .stat-val { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
-    .stat-box .stat-lbl { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+    .stat-box .stat-lbl { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; margin-top: 2px; }
     .stat-divider { width: 1px; height: 30px; background: var(--border); }
 
     .level-badge {
@@ -161,7 +131,7 @@
       border-radius: 0 8px 8px 0;
       margin-bottom: 20px;
     }
-    .step-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 600; }
+    .step-label { font-size: 0.8rem; text-transform: uppercase; color: var(--accent); font-weight: 600; }
     .step-text { font-size: 1.1rem; margin-top: 6px; font-weight: 500; }
 
     button.complete-btn {
@@ -174,10 +144,7 @@
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s;
     }
-    button.complete-btn:active { transform: scale(0.98); }
-    button.complete-btn:hover { opacity: 0.9; }
 
     .done-banner { text-align: center; padding: 20px 0; color: var(--accent); font-weight: 600; }
 
@@ -185,7 +152,6 @@
     .history-list { list-style: none; }
     .history-item { font-size: 0.85rem; color: var(--text-light); text-decoration: line-through; padding: 4px 0; }
 
-    /* Action Buttons */
     .zone-actions {
       display: flex;
       justify-content: space-between;
@@ -203,7 +169,7 @@
     }
     .btn-link-action.danger { color: var(--danger); }
 
-    /* Badges Showcase */
+    /* Badges */
     .badges-section { margin-top: 20px; }
     .badges-title { font-size: 0.9rem; font-weight: 600; color: var(--text-light); margin-bottom: 10px; }
     .badges-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -217,20 +183,15 @@
       gap: 10px;
       opacity: 0.4;
       filter: grayscale(1);
-      transition: all 0.3s ease;
     }
     .badge-card.unlocked { opacity: 1; filter: grayscale(0); border-color: var(--gold); background: #fffdf5; }
     .badge-icon { font-size: 1.5rem; }
     .badge-name { font-size: 0.8rem; font-weight: 600; color: var(--text); }
     .badge-desc { font-size: 0.7rem; color: var(--text-light); }
 
-    .footer-reset {
-      text-align: center;
-      margin-top: 24px;
-      margin-bottom: 30px;
-    }
+    .footer-reset { text-align: center; margin: 24px 0; }
 
-    /* Modal Overlay */
+    /* Modal */
     .modal-overlay {
       position: fixed; top: 0; left: 0; right: 0; bottom: 0;
       background: rgba(0,0,0,0.4);
@@ -241,7 +202,6 @@
     .modal {
       background: white; border-radius: var(--radius);
       padding: 24px; width: 100%; max-width: 500px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
     }
     .modal h2 { margin-bottom: 12px; font-size: 1.3rem; color: var(--accent); }
     .form-group { margin-bottom: 14px; }
@@ -254,30 +214,20 @@
     .btn-secondary { background: var(--bg); border: 1px solid var(--border); padding: 10px 16px; border-radius: 8px; cursor: pointer; }
     .btn-primary { background: var(--accent); color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
     .btn-ai { background: #3b82f6; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; margin-bottom: 14px; }
-
-    #confetti-canvas {
-      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      pointer-events: none; z-index: 999;
-    }
   </style>
 </head>
 <body>
 
-  <canvas id="confetti-canvas"></canvas>
-
   <header>
-    <div class="mascot-container" onclick="reactMascot('spin')" title="Tap Leafy for a wave!">
-      <svg id="leafy-mascot" class="mascot-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <div class="mascot-container">
+      <svg class="mascot-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
         <path d="M50 10 C 85 10, 90 60, 50 90 C 10 60, 15 10, 50 10 Z" fill="#4a7c59"/>
         <path d="M50 20 C 75 20, 78 58, 50 82 C 22 58, 25 20, 50 20 Z" fill="#58926a"/>
-        <circle class="eye" cx="38" cy="45" r="4.5" fill="#ffffff"/>
-        <circle class="eye" cx="62" cy="45" r="4.5" fill="#ffffff"/>
+        <circle cx="38" cy="45" r="4.5" fill="#ffffff"/>
+        <circle cx="62" cy="45" r="4.5" fill="#ffffff"/>
         <circle cx="39.5" cy="44" r="2" fill="#2d3748"/>
         <circle cx="63.5" cy="44" r="2" fill="#2d3748"/>
-        <circle cx="31" cy="52" r="3.5" fill="#f6ad55" opacity="0.6"/>
-        <circle cx="69" cy="52" r="3.5" fill="#f6ad55" opacity="0.6"/>
         <path d="M 43 56 Q 50 63 57 56" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        <path d="M50 10 Q 55 2 62 6 Q 54 8 50 10 Z" fill="#a0aec0"/>
       </svg>
     </div>
 
@@ -305,7 +255,7 @@
 
   <div class="zone-bar">
     <div class="zone-selector" id="zone-tabs"></div>
-    <button class="random-zone-btn" onclick="pickRandomZone()" title="Pick a random active area">🎲 Surprise Me</button>
+    <button class="random-zone-btn" onclick="pickRandomZone()">🎲 Surprise Me</button>
     <button class="add-zone-btn" onclick="openModal()">+ New Area</button>
   </div>
 
@@ -349,7 +299,7 @@
       
       <div class="form-group">
         <label for="new-steps">Micro-Steps (Editable)</label>
-        <textarea id="new-steps" placeholder="Your micro-steps will appear here. You can also type your own (one per line)..."></textarea>
+        <textarea id="new-steps" placeholder="Your micro-steps will appear here..."></textarea>
       </div>
 
       <div class="modal-actions">
@@ -360,21 +310,7 @@
   </div>
 
   <script>
-    const manifestData = {
-      "name": "Gentle Declutter",
-      "short_name": "Declutter",
-      "start_url": ".",
-      "display": "standalone",
-      "background_color": "#f8faf9",
-      "theme_color": "#4a7c59",
-      "icons": [{ "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>", "sizes": "192x192 512x512", "type": "image/svg+xml" }]
-    };
-    const stringManifest = JSON.stringify(manifestData);
-    const blob = new Blob([stringManifest], {type: 'application/json'});
-    const manifestURL = URL.createObjectURL(blob);
-    document.getElementById('manifest-placeholder').setAttribute('href', manifestURL);
-
-    const PRESET_TEMPLATES = {
+    var PRESET_TEMPLATES = {
       "kitchen-worktops": {
         title: "Kitchen Worktops",
         steps: [
@@ -447,7 +383,7 @@
       }
     };
 
-    const ACHIEVEMENTS = [
+    var ACHIEVEMENTS = [
       { id: 'first_step', icon: '👟', name: 'First Step', desc: 'Complete your first micro-step' },
       { id: 'tea_break', icon: '☕', name: 'Tea Break', desc: 'Complete 5 micro-steps' },
       { id: 'master_declutterer', icon: '✨', name: 'Master Declutterer', desc: 'Clear an entire area' },
@@ -455,7 +391,7 @@
       { id: 'tidy_titan', icon: '👑', name: 'Tidy Titan', desc: 'Clear 3 complete areas' }
     ];
 
-    const initialData = [
+    var initialData = [
       {
         id: 'junk-drawer',
         title: 'Junk Drawer',
@@ -470,71 +406,338 @@
       }
     ];
 
-    let state = initialData;
-    let gamification = {
+    var state = initialData;
+    var gamification = {
       totalSteps: 0,
       totalAreas: 0,
-      lastActiveDate: new Date().toDateString(),
       streak: 1,
       unlockedBadges: []
     };
 
-    function loadInitialState() {
-      try {
-        const savedState = localStorage.getItem('declutter_app_state');
-        if (savedState) {
-          const parsed = JSON.parse(savedState);
-          if (Array.isArray(parsed) && parsed.length > 0) state = parsed;
-        }
-
-        const savedGamification = localStorage.getItem('declutter_app_stats');
-        if (savedGamification) {
-          gamification = Object.assign(gamification, JSON.parse(savedGamification));
-        }
-      } catch (e) {
-        state = initialData;
+    try {
+      var savedState = localStorage.getItem('declutter_app_state');
+      if (savedState) {
+        var parsed = JSON.parse(savedState);
+        if (Array.isArray(parsed) && parsed.length > 0) state = parsed;
       }
-    }
-
-    loadInitialState();
-    let activeZoneId = state[0]?.id || '';
-
-    function reactMascot(animationType) {
-      const mascot = document.getElementById('leafy-mascot');
-      if (!mascot) return;
-      mascot.classList.remove('spin', 'victory');
-      void mascot.offsetWidth;
-      mascot.classList.add(animationType);
-      setTimeout(() => { if (mascot) mascot.classList.remove(animationType); }, 1000);
-    }
-
-    function updateStreak() {
-      const today = new Date().toDateString();
-      const yesterday = new Date(Date.now() - 86400000).toDateString();
-
-      if (gamification.lastActiveDate === yesterday) {
-        gamification.streak += 1;
-        gamification.lastActiveDate = today;
-      } else if (gamification.lastActiveDate !== today) {
-        gamification.streak = 1;
-        gamification.lastActiveDate = today;
+      var savedGamification = localStorage.getItem('declutter_app_stats');
+      if (savedGamification) {
+        var parsedStats = JSON.parse(savedGamification);
+        if (parsedStats) gamification = parsedStats;
       }
-      saveStats();
+    } catch (e) {
+      state = initialData;
     }
+
+    var activeZoneId = state[0] ? state[0].id : '';
 
     function saveState() {
-      localStorage.setItem('declutter_app_state', JSON.stringify(state));
+      try { localStorage.setItem('declutter_app_state', JSON.stringify(state)); } catch(e){}
     }
 
     function saveStats() {
-      localStorage.setItem('declutter_app_stats', JSON.stringify(gamification));
+      try { localStorage.setItem('declutter_app_stats', JSON.stringify(gamification)); } catch(e){}
       renderGamification();
     }
 
     function checkBadges() {
-      const newBadges = [];
-      if (gamification.totalSteps >= 1 && !gamification.unlockedBadges.includes('first_step')) newBadges.push('first_step');
-      if (gamification.totalSteps >= 5 && !gamification.unlockedBadges.includes('tea_break')) newBadges.push('tea_break');
-      if (gamification.totalSteps >= 10 && !gamification.unlockedBadges.includes('double_digit')) newBadges.push('double_digit');
-      if (gamification.totalAreas >= 1 && !gamification.unlockedBadges.includes('master_declutterer')) newBadges.push('master_declutterer');
-      i
+      var newBadges = [];
+      if (gamification.totalSteps >= 1 && gamification.unlockedBadges.indexOf('first_step') === -1) newBadges.push('first_step');
+      if (gamification.totalSteps >= 5 && gamification.unlockedBadges.indexOf('tea_break') === -1) newBadges.push('tea_break');
+      if (gamification.totalSteps >= 10 && gamification.unlockedBadges.indexOf('double_digit') === -1) newBadges.push('double_digit');
+      if (gamification.totalAreas >= 1 && gamification.unlockedBadges.indexOf('master_declutterer') === -1) newBadges.push('master_declutterer');
+      if (gamification.totalAreas >= 3 && gamification.unlockedBadges.indexOf('tidy_titan') === -1) newBadges.push('tidy_titan');
+
+      if (newBadges.length > 0) {
+        for (var i = 0; i < newBadges.length; i++) {
+          gamification.unlockedBadges.push(newBadges[i]);
+        }
+        saveStats();
+      }
+    }
+
+    function renderGamification() {
+      var streakEl = document.getElementById('stat-streak');
+      var stepsEl = document.getElementById('stat-steps');
+      var areasEl = document.getElementById('stat-areas');
+      var levelEl = document.getElementById('level-display');
+      var badgesContainer = document.getElementById('badges-container');
+
+      if (streakEl) streakEl.innerText = "🔥 " + gamification.streak + " Day" + (gamification.streak > 1 ? "s" : "");
+      if (stepsEl) stepsEl.innerText = gamification.totalSteps;
+      if (areasEl) areasEl.innerText = gamification.totalAreas;
+
+      var steps = gamification.totalSteps;
+      var levelText = "🌱 Level 1: Clutter Cadet";
+      if (steps >= 20) levelText = "🌌 Level 4: Zen Master";
+      else if (steps >= 10) levelText = "🏆 Level 3: Tidy Champion";
+      else if (steps >= 5) levelText = "🧹 Level 2: Space Saver";
+
+      if (levelEl) levelEl.innerText = levelText;
+
+      if (badgesContainer) {
+        var html = '';
+        for (var j = 0; j < ACHIEVEMENTS.length; j++) {
+          var b = ACHIEVEMENTS[j];
+          var isUnlocked = gamification.unlockedBadges.indexOf(b.id) !== -1;
+          html += '<div class="badge-card ' + (isUnlocked ? 'unlocked' : '') + '">';
+          html += '<div class="badge-icon">' + b.icon + '</div>';
+          html += '<div><div class="badge-name">' + b.name + '</div><div class="badge-desc">' + b.desc + '</div></div>';
+          html += '</div>';
+        }
+        badgesContainer.innerHTML = html;
+      }
+    }
+
+    function renderTabs() {
+      var tabsContainer = document.getElementById('zone-tabs');
+      if (!tabsContainer) return;
+      var html = '';
+      for (var i = 0; i < state.length; i++) {
+        var zone = state[i];
+        html += '<button class="zone-tab ' + (zone.id === activeZoneId ? 'active' : '') + '" onclick="switchZone(\'' + zone.id + '\')">' + zone.title + '</button>';
+      }
+      tabsContainer.innerHTML = html;
+    }
+
+    function switchZone(id) {
+      activeZoneId = id;
+      renderTabs();
+      renderContent();
+    }
+
+    function pickRandomZone() {
+      if (!state || state.length === 0) return;
+      var randomIndex = Math.floor(Math.random() * state.length);
+      switchZone(state[randomIndex].id);
+    }
+
+    function completeCurrentStep() {
+      var zone = null;
+      for (var i = 0; i < state.length; i++) {
+        if (state[i].id === activeZoneId) { zone = state[i]; break; }
+      }
+
+      if (zone && zone.completedIndex < zone.steps.length) {
+        zone.completedIndex++;
+        gamification.totalSteps++;
+        
+        if (zone.completedIndex >= zone.steps.length) {
+          gamification.totalAreas++;
+        }
+
+        saveState();
+        saveStats();
+        checkBadges();
+        renderContent();
+      }
+    }
+
+    function resetCurrentZone() {
+      var zone = null;
+      for (var i = 0; i < state.length; i++) {
+        if (state[i].id === activeZoneId) { zone = state[i]; break; }
+      }
+      if (zone && confirm('Reset progress for "' + zone.title + '" back to step 1?')) {
+        zone.completedIndex = 0;
+        saveState();
+        renderContent();
+      }
+    }
+
+    function deleteCurrentZone() {
+      var zone = null;
+      for (var i = 0; i < state.length; i++) {
+        if (state[i].id === activeZoneId) { zone = state[i]; break; }
+      }
+      if (zone && confirm('Are you sure you want to remove "' + zone.title + '" completely?')) {
+        var newState = [];
+        for (var j = 0; j < state.length; j++) {
+          if (state[j].id !== activeZoneId) newState.push(state[j]);
+        }
+        state = newState;
+        activeZoneId = state[0] ? state[0].id : '';
+        saveState();
+        renderTabs();
+        renderContent();
+      }
+    }
+
+    function resetAllAppData() {
+      if (confirm("Are you sure you want to reset all progress, areas, and trophies?")) {
+        try { localStorage.clear(); } catch(e){}
+        state = initialData;
+        gamification = { totalSteps: 0, totalAreas: 0, streak: 1, unlockedBadges: [] };
+        activeZoneId = state[0].id;
+        saveState();
+        saveStats();
+        renderTabs();
+        renderContent();
+      }
+    }
+
+    function renderContent() {
+      var container = document.getElementById('app-content');
+      if (!container) return;
+
+      var zone = null;
+      for (var i = 0; i < state.length; i++) {
+        if (state[i].id === activeZoneId) { zone = state[i]; break; }
+      }
+
+      if (!zone) {
+        container.innerHTML = '<p style="text-align:center; color: var(--text-light); padding: 20px 0;">No active areas. Tap <strong>+ New Area</strong> above to start!</p>';
+        return;
+      }
+      
+      var totalSteps = zone.steps.length;
+      var progressPercent = Math.round((zone.completedIndex / totalSteps) * 100);
+      var isComplete = zone.completedIndex >= totalSteps;
+
+      var currentStepHTML = '';
+      if (!isComplete) {
+        currentStepHTML = '<div class="step-box">' +
+          '<div class="step-label">Current Step (' + (zone.completedIndex + 1) + ' of ' + totalSteps + ')</div>' +
+          '<div class="step-text">' + zone.steps[zone.completedIndex] + '</div>' +
+        '</div>' +
+        '<button class="complete-btn" onclick="completeCurrentStep()">Mark Step Complete 🎉</button>';
+      } else {
+        currentStepHTML = '<div class="done-banner">✨ Area complete! Splendid job taking it one step at a time.</div>';
+      }
+
+      var completedHistory = '';
+      for (var k = 0; k < zone.completedIndex; k++) {
+        completedHistory += '<li class="history-item">✓ ' + zone.steps[k] + '</li>';
+      }
+
+      container.innerHTML = '<h2>' + zone.title + '</h2>' +
+        '<div class="progress-bar-container"><div class="progress-bar-fill" style="width: ' + progressPercent + '%;"></div></div>' +
+        currentStepHTML +
+        (completedHistory ? '<hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);" /><div class="history-title">Completed Steps</div><ul class="history-list">' + completedHistory + '</ul>' : '') +
+        '<div class="zone-actions">' +
+          '<button class="btn-link-action" onclick="resetCurrentZone()">↺ Reset Area Progress</button>' +
+          '<button class="btn-link-action danger" onclick="deleteCurrentZone()">🗑 Delete Area</button>' +
+        '</div>';
+    }
+
+    function applyPresetTemplate(key) {
+      if (!key || !PRESET_TEMPLATES[key]) return;
+      var template = PRESET_TEMPLATES[key];
+      document.getElementById('new-title').value = template.title;
+      document.getElementById('new-steps').value = template.steps.join('\n');
+    }
+
+    function generateStepsForCustomArea() {
+      var titleInput = document.getElementById('new-title');
+      var stepsInput = document.getElementById('new-steps');
+      var areaName = titleInput.value.trim();
+
+      if (!areaName) {
+        alert('Please enter an area name first (e.g. "Craft Cupboard").');
+        return;
+      }
+
+      var lower = areaName.toLowerCase();
+      var customSteps = [];
+
+      if (lower.indexOf('bedside') !== -1 || lower.indexOf('nightstand') !== -1 || lower.indexOf('table') !== -1) {
+        customSteps = [
+          "Clear empty cups, water bottles, or tissues off " + areaName,
+          "Untangle and organize loose charging leads or cables",
+          "Remove books or magazines you aren't actively reading",
+          "Wipe down the top surface with a damp microfibre cloth",
+          "Keep only 3 essential items on " + areaName + " (e.g. lamp, glass, book)"
+        ];
+      } else if (lower.indexOf('cloth') !== -1 || lower.indexOf('wardrobe') !== -1 || lower.indexOf('closet') !== -1 || lower.indexOf('shoe') !== -1 || lower.indexOf('boot') !== -1) {
+        customSteps = [
+          "Pull out just 5 items from " + areaName,
+          "Separate into items you wear regularly vs items you haven't worn recently",
+          "Hang or fold the regular items straight back",
+          "Pick 1 item from the remaining pile to donate to a charity shop",
+          "Place the donation item into a charity bag immediately"
+        ];
+      } else if (lower.indexOf('paper') !== -1 || lower.indexOf('desk') !== -1 || lower.indexOf('file') !== -1 || lower.indexOf('office') !== -1 || lower.indexOf('mail') !== -1) {
+        customSteps = [
+          "Recycle obvious junk mail, envelopes, and old paper scraps in " + areaName,
+          "Gather all active documents into one tidy stack",
+          "Return loose mugs or cutlery to the kitchen",
+          "Wipe down the main surface area of " + areaName,
+          "Put away 3 loose pens, tools, or stationery items"
+        ];
+      } else if (lower.indexOf('kitchen') !== -1 || lower.indexOf('pantry') !== -1 || lower.indexOf('fridge') !== -1 || lower.indexOf('cupboard') !== -1 || lower.indexOf('worktop') !== -1) {
+        customSteps = [
+          "Check packaging dates and throw away expired goods in " + areaName,
+          "Move items that belong elsewhere out onto the worktop",
+          "Group remaining items by type (e.g. tins, packets, snacks)",
+          "Wipe down the empty shelf or surface in " + areaName,
+          "Place daily essentials right at the front when returning items"
+        ];
+      } else if (lower.indexOf('bath') !== -1 || lower.indexOf('medicine') !== -1 || lower.indexOf('vanity') !== -1 || lower.indexOf('toiletries') !== -1) {
+        customSteps = [
+          "Toss empty bottles, worn sponges, or expired toiletries in " + areaName,
+          "Take out any products you haven't used in over 6 months",
+          "Wipe down the shelf or surface area",
+          "Group remaining products by use (skincare, hair, dental)",
+          "Put your daily routine items at the front for easy access"
+        ];
+      } else {
+        customSteps = [
+          "Clear obvious rubbish or broken bits from " + areaName,
+          "Remove 3 items that belong in a completely different room",
+          "Sort remaining items in " + areaName + " into two small piles: Keep vs Decide",
+          "Wipe down the surface or interior of " + areaName,
+          "Pick 1 item from the \"Decide\" pile to donate or discard"
+        ];
+      }
+
+      stepsInput.value = customSteps.join('\n');
+    }
+
+    function openModal() { document.getElementById('custom-modal').className = 'modal-overlay open'; }
+    function closeModal() { 
+      document.getElementById('custom-modal').className = 'modal-overlay';
+      document.getElementById('new-title').value = '';
+      document.getElementById('new-steps').value = '';
+      document.getElementById('preset-select').value = '';
+    }
+
+    function addNewZone() {
+      var titleInput = document.getElementById('new-title');
+      var stepsInput = document.getElementById('new-steps');
+
+      var title = titleInput.value.trim();
+      var rawSteps = stepsInput.value.split('\n');
+      var cleanSteps = [];
+      for (var i = 0; i < rawSteps.length; i++) {
+        var s = rawSteps[i].trim();
+        if (s.length > 0) cleanSteps.push(s);
+      }
+
+      if (!title || cleanSteps.length === 0) {
+        alert('Please enter an area name and at least one step.');
+        return;
+      }
+
+      var newId = 'zone-' + Date.now();
+      var newZone = {
+        id: newId,
+        title: title,
+        steps: cleanSteps,
+        completedIndex: 0
+      };
+
+      state.push(newZone);
+      activeZoneId = newId;
+      saveState();
+
+      closeModal();
+      renderTabs();
+      renderContent();
+    }
+
+    renderGamification();
+    renderTabs();
+    renderContent();
+  </script>
+</body>
+</html>
